@@ -3,7 +3,7 @@ import { getPaginatedBlogPosts, getCategories } from "@/lib/blog-data";
 import { BlogPostsGrid } from "../../BlogPostsGrid";
 import { Pagination } from "../../Pagination";
 import { CategorySidebar } from "../../CategorySidebar";
-import { getLocaleFromSearchParams } from "@/lib/i18n";
+import { getLocaleFromSearchParams, toPersianDigits } from "@/lib/i18n";
 import { getSiteTranslations } from "@/lib/site-content";
 import { PageHero } from "@/components/ui/page-hero";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
@@ -59,7 +59,7 @@ export default async function PaginatedBlogPage({ params, searchParams }: Pagina
         items={[
           { label: commonT.home, href: `/?lang=${locale}` },
           { label: commonT.blog, href: `/blog?lang=${locale}` },
-          { label: `${commonT.page} ${currentPage}` },
+          { label: `${commonT.page} ${locale === "fa" ? toPersianDigits(currentPage) : currentPage}` },
         ]}
       />
 

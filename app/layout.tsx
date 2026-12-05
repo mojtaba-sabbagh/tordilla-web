@@ -9,11 +9,9 @@ import "./globals.css";
 
 const yekan = localFont({
   src: [
-    {
-      path: "../public/fonts/Yekan.woff2",
-      weight: "400",
-      style: "normal",
-    },
+    // No .woff2 here: it still ships the original cmap where ASCII digits map
+    // to Persian glyphs, and it cannot be regenerated offline. The .woff below
+    // has those mappings removed so Latin digits render as Latin.
     {
       path: "../public/fonts/Yekan.woff",
       weight: "400",

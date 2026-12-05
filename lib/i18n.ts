@@ -8,6 +8,15 @@ export function getLocaleFromSearchParams(searchParams: URLSearchParams | null) 
   return locale === "en" ? "en" : "fa";
 }
 
+/**
+ * Convert ASCII digits in a value to Persian digits.
+ * The Yekan font no longer maps ASCII digits to Persian glyphs (that mapping
+ * broke English pages), so Persian text must carry Persian digit characters.
+ */
+export function toPersianDigits(input: string | number): string {
+  return String(input).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
+
 export const translations = {
   fa: {
     // NEW: common UI strings used across blog and other parts
@@ -41,7 +50,7 @@ export const translations = {
         "برگه ذرت ترتیلا، میان‌وعده‌ای سالم، تهیه شده از دانه ذرت، آب، روغن، نمک و ادویه‌های مختلف است.",
       contactTitle: "ارتباط با ما",
       address: "رفسنجان، شهرک صنعتی شماره ۱، میدان نیلوفر، صنایع غذایی کوثر کویر رفسنجان",
-      phone: "۰۹۴۲۶۰۰۲۴۰۸ - داخلی ۲۰",
+      phone: "۰۹۴۲۶۰۰۲۴۰۸ - داخلی ۳۲۰",
       email: "it@tordilla.ir",
       socialTitle: "ترددیلا در شبکه های اجتماعی",
       copyright: "تمام حقوق محفوظ برای ترددیلا ©",
@@ -118,7 +127,7 @@ export const translations = {
         "میدان نیلوفر - شرکت صنایع غذایی کوثر کویر رفسنجان",
       ],
       phoneTitle: "تلفن",
-      phoneNumber: "۰۹۴۲۶۰۰۲۴۰۸ - داخلی ۲۰",
+      phoneNumber: "۰۹۴۲۶۰۰۲۴۰۸ - داخلی ۳۲۰",
       emailTitle: "ایمیل",
       emailAddress: "it@tordilla.ir",
       hoursTitle: "ساعت کاری",
@@ -356,7 +365,7 @@ export const translations = {
         "Tortilla corn chips are a wholesome snack made from corn, water, oil, salt, and spices.",
       contactTitle: "Contact Us",
       address: "Rafsanjan, Industrial Town No.1, Niloofar Square, Kosar Kavir Food Industries",
-      phone: "+98 942 600 2408",
+      phone: "+98 942 600 2408 - Ext. 320",
       email: "it@tordilla.ir",
       socialTitle: "Tordilla on Social Media",
       copyright: "All rights reserved to Tordilla ©",
@@ -434,7 +443,7 @@ export const translations = {
         "Niloofar Square - Kosar Kavir Food Industries Rafsanjan",
       ],
       phoneTitle: "Phone",
-      phoneNumber: "+98 942 600 2408 - Ext. 20",
+      phoneNumber: "+98 942 600 2408 - Ext. 320",
       emailTitle: "Email",
       emailAddress: "it@tordilla.ir",
       hoursTitle: "Business Hours",

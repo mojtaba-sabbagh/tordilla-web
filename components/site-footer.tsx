@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { getLocaleFromSearchParams, translations } from "@/lib/i18n";
+import { getLocaleFromSearchParams, toPersianDigits, translations } from "@/lib/i18n";
 import { SocialLinksRow } from "@/components/social-icons";
 
 export function SiteFooter() {
@@ -107,7 +107,7 @@ export function SiteFooter() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[12.5px] text-leaf-100/55 md:flex-row">
           <span>
-            {t.copyright} {currentYear}
+            {t.copyright} {locale === "fa" ? toPersianDigits(currentYear) : currentYear}
           </span>
           <a
             href="https://www.tordilla.ir/"

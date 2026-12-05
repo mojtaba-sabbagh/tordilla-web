@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, FolderOpen, MessageCircle } from "lucide-react";
 import { CommentForm } from "./CommentForm";
-import { getLocaleFromSearchParams } from "@/lib/i18n";
+import { getLocaleFromSearchParams, toPersianDigits } from "@/lib/i18n";
 import { getSiteTranslations } from "@/lib/site-content";
 import { PageHero } from "@/components/ui/page-hero";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params, searchParams }: BlogPostPag
             </Link>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <MessageCircle size={16} /> {post.comments.length}{" "}
+            <MessageCircle size={16} /> {locale === "fa" ? toPersianDigits(post.comments.length) : post.comments.length}{" "}
             {post.comments.length === 1 ? blogT.commentsCount : blogT.commentsCount + "s"}
           </span>
         </div>
@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params, searchParams }: BlogPostPag
 
         <div className="mt-14 border-t border-line pt-10">
           <h3 className="mb-6 text-2xl font-black text-ink">
-            {blogT.commentsHeading} ({post.comments.length})
+            {blogT.commentsHeading} ({locale === "fa" ? toPersianDigits(post.comments.length) : post.comments.length})
           </h3>
           <CommentForm blogPostId={post.id} locale={locale} content={blogT.commentForm as Record<string, any>} />
           {post.comments.length > 0 && (

@@ -1,6 +1,6 @@
 // app/blog/Pagination.tsx
 import Link from "next/link";
-import { Locale } from "@/lib/i18n";
+import { Locale, toPersianDigits } from "@/lib/i18n";
 import { getSiteTranslations } from "@/lib/site-content";
 
 interface PaginationProps {
@@ -40,7 +40,7 @@ export async function Pagination({ currentPage, totalPages, basePath = "/blog", 
                 : "border border-line bg-surface text-ink-soft shadow-soft hover:-translate-y-0.5 hover:border-leaf-300 hover:text-leaf-700"
             }`}
           >
-            {page}
+            {locale === "fa" ? toPersianDigits(page) : page}
           </Link>
         );
       })}

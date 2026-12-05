@@ -118,6 +118,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Yekan renders ASCII digits with Persian glyphs, so English pages must not use it. */
+html[lang="en"] body {
+  font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
 @layer base {
   a {
     color: inherit;

@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Category } from "@/lib/blog-data";
-import { Locale } from "@/lib/i18n";
+import { Locale, toPersianDigits } from "@/lib/i18n";
 
 interface CategorySidebarProps {
   categories: Category[];
@@ -72,7 +72,7 @@ export function CategorySidebar({ categories, horizontal = false, locale, common
               }`}
             >
               {getCategoryName(cat, locale)}
-              <span className="ms-1 text-[11px] opacity-70">({cat.count})</span>
+              <span className="ms-1 text-[11px] opacity-70">({locale === "fa" ? toPersianDigits(cat.count) : cat.count})</span>
             </Link>
           ))}
         </div>
@@ -97,7 +97,7 @@ export function CategorySidebar({ categories, horizontal = false, locale, common
             }`}
           >
             <span>{t.allPosts}</span>
-            <span className="text-sm text-ink-mute">({totalPosts})</span>
+            <span className="text-sm text-ink-mute">({locale === "fa" ? toPersianDigits(totalPosts) : totalPosts})</span>
           </Link>
         </li>
         {categories.map((cat) => (
@@ -111,7 +111,7 @@ export function CategorySidebar({ categories, horizontal = false, locale, common
               }`}
             >
               <span>{getCategoryName(cat, locale)}</span>
-              <span className="text-sm text-ink-mute">({cat.count})</span>
+              <span className="text-sm text-ink-mute">({locale === "fa" ? toPersianDigits(cat.count) : cat.count})</span>
             </Link>
           </li>
         ))}

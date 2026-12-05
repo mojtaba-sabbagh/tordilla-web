@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPostsByCategory, getCategories } from "@/lib/blog-data";
 import { BlogPostsGrid } from "../../BlogPostsGrid";
 import { CategorySidebar } from "../../CategorySidebar";
-import { getLocaleFromSearchParams } from "@/lib/i18n";
+import { getLocaleFromSearchParams, toPersianDigits } from "@/lib/i18n";
 import { getSiteTranslations } from "@/lib/site-content";
 import { PageHero } from "@/components/ui/page-hero";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
@@ -53,7 +53,10 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const contactT = content.contact as Record<string, any>;
   const categoryPostsText =
     typeof blogT.categoryPosts === "string"
-      ? blogT.categoryPosts.replace("{count}", String(posts.length))
+      ? blogT.categoryPosts.replace(
+          "{count}",
+          locale === "fa" ? toPersianDigits(posts.length) : String(posts.length),
+        )
       : blogT.categoryPosts;
 
   return (
