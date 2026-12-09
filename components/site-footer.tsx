@@ -36,9 +36,10 @@ export function SiteFooter() {
                 <Image
                   src="/home/logo.png"
                   alt=""
-                  width={40}
-                  height={40}
-                  className="h-9 w-9 object-contain"
+                  width={400}
+                  height={124}
+                  sizes="36px"
+                  className="w-9 h-auto object-contain"
                 />
               </span>
               <span className="flex flex-col leading-none">

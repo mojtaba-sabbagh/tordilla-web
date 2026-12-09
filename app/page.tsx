@@ -61,6 +61,32 @@ export default async function HomePage({
   const localeQuery = `?lang=${locale}`;
   const isFa = locale === "fa";
 
+  const certificateLabels = {
+    viewLabel: isFa ? "مشاهده گواهی" : "View certificate",
+    closeLabel: isFa ? "بستن" : "Close",
+    newTabLabel: isFa ? "باز کردن در تب جدید" : "Open in new tab",
+    fallbackLabel: isFa
+      ? "نمایش گواهی در این صفحه ممکن نشد. آن را در تب جدید باز کنید."
+      : "The certificate couldn't be shown here. Open it in a new tab.",
+  };
+
+  const healthCertificates = [
+    {
+      icon: "🌾",
+      fallbackIndex: 0,
+      href: "/certificates/gluten-free-certificate.pdf",
+      title: isFa ? "گواهی بدون گلوتن" : "Gluten-free certificate",
+      ...certificateLabels,
+    },
+    {
+      icon: "🦴",
+      fallbackIndex: 1,
+      href: "/certificates/calcium-certificate.pdf",
+      title: isFa ? "گواهی کلسیم" : "Calcium certificate",
+      ...certificateLabels,
+    },
+  ];
+
   let latestPosts: Awaited<ReturnType<typeof getPaginatedBlogPosts>>["posts"] = [];
   try {
     const result = await getPaginatedBlogPosts(1, 3);
@@ -152,8 +178,9 @@ export default async function HomePage({
               <Image
                 src="/home/logo.png"
                 alt={isFa ? "لوگوی ترددیلا" : "Tordilla logo"}
-                width={96}
-                height={40}
+                width={400}
+                height={124}
+                sizes="116px"
                 className="h-9 w-auto object-contain"
               />
             </div>
@@ -174,7 +201,7 @@ export default async function HomePage({
       <section className="relative z-10 px-4 md:px-6">
         <div className="container mx-auto -mt-10 md:-mt-16">
           <AnimatedSection>
-            <HealthPillars items={pillars} />
+            <HealthPillars items={pillars} certificates={healthCertificates} />
           </AnimatedSection>
         </div>
       </section>

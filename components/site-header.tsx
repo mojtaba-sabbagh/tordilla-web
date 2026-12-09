@@ -72,9 +72,10 @@ export function SiteHeader() {
               <Image
                 src="/home/logo.png"
                 alt=""
-                width={56}
-                height={56}
-                className="h-7 w-14 object-contain"
+                width={400}
+                height={124}
+                sizes="56px"
+                className="w-14 h-auto object-contain"
                 priority
               />
             </span>

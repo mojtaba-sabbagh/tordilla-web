@@ -64,6 +64,32 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
   const t = content.about as Record<string, any>;
   const isFa = locale === "fa";
 
+  const certificateLabels = {
+    viewLabel: isFa ? "مشاهده گواهی" : "View certificate",
+    closeLabel: isFa ? "بستن" : "Close",
+    newTabLabel: isFa ? "باز کردن در تب جدید" : "Open in new tab",
+    fallbackLabel: isFa
+      ? "نمایش گواهی در این صفحه ممکن نشد. آن را در تب جدید باز کنید."
+      : "The certificate couldn't be shown here. Open it in a new tab.",
+  };
+
+  const healthCertificates = [
+    {
+      icon: "🌾",
+      fallbackIndex: 0,
+      href: "/certificates/gluten-free-certificate.pdf",
+      title: isFa ? "گواهی بدون گلوتن" : "Gluten-free certificate",
+      ...certificateLabels,
+    },
+    {
+      icon: "🦴",
+      fallbackIndex: 1,
+      href: "/certificates/calcium-certificate.pdf",
+      title: isFa ? "گواهی کلسیم" : "Calcium certificate",
+      ...certificateLabels,
+    },
+  ];
+
   const pillars = getHealthPillars(t.features);
   const otherFeatures = getSecondaryFeatures(t.features, pillars);
 
@@ -115,7 +141,7 @@ export default async function AboutPage({ searchParams }: AboutPageProps) {
           />
 
           <AnimatedSection className="relative mx-auto max-w-[1120px]">
-            <HealthPillars items={pillars} />
+            <HealthPillars items={pillars} certificates={healthCertificates} />
           </AnimatedSection>
         </section>
       )}
